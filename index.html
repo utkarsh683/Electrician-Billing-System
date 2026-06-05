@@ -192,6 +192,181 @@ tbody tr:last-child td{border-bottom:none;}
 .bill-terms{font-size:11px;color:#64748b;line-height:1.7;white-space:pre-line;margin-bottom:12px;}
 .bill-footer-note{text-align:center;margin-top:12px;padding-top:10px;border-top:2px solid #f59e0b;font-size:12px;color:#1e293b;font-weight:600;font-style:italic;}
 @media(max-width:768px){:root{--sidebar-w:0px;}.sidebar{display:none;}.form-row.cols-4{grid-template-columns:repeat(2,1fr);}.service-item-grid{grid-template-columns:1fr 90px 60px 36px;}}
+
+/* ===== THEME SYSTEM ===== */
+:root[data-theme="amber"] { --primary:#f59e0b;--primary-dark:#d97706;--primary-light:#fef3c7;--accent:#1e293b;--bot-nav-bg:#1e293b; }
+:root[data-theme="blue"]  { --primary:#3b82f6;--primary-dark:#2563eb;--primary-light:#dbeafe;--accent:#1e3a5f;--bot-nav-bg:#1e3a5f; }
+:root[data-theme="green"] { --primary:#10b981;--primary-dark:#059669;--primary-light:#d1fae5;--accent:#064e3b;--bot-nav-bg:#064e3b; }
+:root[data-theme="purple"]{ --primary:#8b5cf6;--primary-dark:#7c3aed;--primary-light:#ede9fe;--accent:#2e1065;--bot-nav-bg:#2e1065; }
+:root[data-theme="red"]   { --primary:#ef4444;--primary-dark:#dc2626;--primary-light:#fee2e2;--accent:#450a0a;--bot-nav-bg:#450a0a; }
+:root[data-theme="pink"]  { --primary:#ec4899;--primary-dark:#db2777;--primary-light:#fce7f3;--accent:#500724;--bot-nav-bg:#500724; }
+:root[data-theme="teal"]  { --primary:#14b8a6;--primary-dark:#0d9488;--primary-light:#ccfbf1;--accent:#042f2e;--bot-nav-bg:#042f2e; }
+:root[data-theme="orange"]{ --primary:#f97316;--primary-dark:#ea580c;--primary-light:#ffedd5;--accent:#431407;--bot-nav-bg:#431407; }
+
+/* ===== ANDROID APP BOTTOM NAV ===== */
+.bottom-nav {
+  display:none;
+  position:fixed;bottom:0;left:0;right:0;z-index:150;
+  background:var(--bot-nav-bg,var(--accent));
+  border-top:2px solid var(--primary);
+  padding:6px 0 env(safe-area-inset-bottom,0px);
+  box-shadow:0 -4px 20px rgba(0,0,0,.2);
+}
+.bottom-nav-inner {
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:0;
+}
+.bot-nav-btn {
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:3px;padding:6px 4px;
+  background:none;border:none;cursor:pointer;font-family:inherit;
+  color:rgba(255,255,255,.55);transition:color .15s,background .15s;
+  position:relative;border-radius:8px;margin:2px;
+}
+.bot-nav-btn i { font-size:18px; }
+.bot-nav-btn span { font-size:9px;font-weight:600;letter-spacing:.3px;text-transform:uppercase; }
+.bot-nav-btn.active { color:var(--primary); }
+.bot-nav-btn.active i { transform:scale(1.15); }
+.bot-nav-btn::before {
+  content:'';position:absolute;top:-2px;left:50%;transform:translateX(-50%);
+  width:0;height:2px;background:var(--primary);border-radius:0 0 2px 2px;
+  transition:width .2s;
+}
+.bot-nav-btn.active::before { width:60%; }
+
+/* ===== HAMBURGER / MOBILE TOPNAV ===== */
+.mob-menu-btn {
+  display:none;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+  color:#fff;width:38px;height:38px;border-radius:8px;cursor:pointer;
+  align-items:center;justify-content:center;font-size:16px;flex-shrink:0;
+}
+
+/* ===== MOBILE SIDEBAR DRAWER ===== */
+.sidebar-overlay {
+  display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:85;backdrop-filter:blur(2px);
+}
+.sidebar-overlay.open { display:block; }
+
+/* ===== FAB BUTTON (mobile new bill) ===== */
+.fab {
+  display:none;position:fixed;bottom:80px;right:18px;z-index:140;
+  width:52px;height:52px;border-radius:50%;
+  background:var(--primary);color:var(--accent);
+  border:none;font-size:22px;cursor:pointer;
+  box-shadow:0 4px 16px rgba(0,0,0,.25);
+  align-items:center;justify-content:center;
+  transition:transform .15s,box-shadow .15s;
+}
+.fab:hover { transform:scale(1.08);box-shadow:0 6px 20px rgba(0,0,0,.3); }
+
+/* ===== THEME PICKER ===== */
+.theme-picker {
+  display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;
+}
+.theme-dot {
+  width:32px;height:32px;border-radius:50%;cursor:pointer;
+  border:3px solid transparent;transition:border-color .15s,transform .15s;
+  display:flex;align-items:center;justify-content:center;
+}
+.theme-dot:hover { transform:scale(1.1); }
+.theme-dot.active { border-color:var(--text-1); }
+.theme-dot i { color:#fff;font-size:14px;display:none; }
+.theme-dot.active i { display:block; }
+
+/* ===== MOBILE RESPONSIVE ===== */
+@media(max-width:768px) {
+  :root { --sidebar-w:0px; --topnav-h:56px; --bottom-nav-h:65px; }
+  .sidebar { transform:translateX(-100%);width:260px;transition:transform .25s ease;z-index:88;box-shadow:4px 0 20px rgba(0,0,0,.2);border-radius:0 16px 16px 0; }
+  .sidebar.mobile-open { transform:translateX(0); }
+  .sidebar-overlay { display:none; }
+  .sidebar-overlay.open { display:block; }
+  .mob-menu-btn { display:flex; }
+  .bottom-nav { display:block; }
+  .fab { display:flex; }
+  .main { margin-left:0 !important; padding:16px 14px 80px; }
+  .topnav { padding:0 12px; }
+  .topnav-actions .topnav-btn:not(.accent) { display:none; }
+  .topnav-title { font-size:15px; }
+  .topnav-sub { display:none; }
+  .topnav-logo { width:34px;height:34px;font-size:16px; }
+  .stats-grid { grid-template-columns:repeat(2,1fr);gap:10px; }
+  .form-row.cols-2 { grid-template-columns:1fr; }
+  .form-row.cols-3 { grid-template-columns:1fr; }
+  .form-row.cols-4 { grid-template-columns:repeat(2,1fr); }
+  .filter-grid { grid-template-columns:1fr 1fr; }
+  .service-item-grid { grid-template-columns:1fr 90px 55px 32px; }
+  .modal-box { margin:0 8px; border-radius:14px; }
+  .modal-xl { max-width:100%; }
+  .page-header { flex-direction:column;align-items:flex-start;gap:8px; }
+  .page-title { font-size:20px; }
+  /* Preview modal stack on mobile */
+  #previewModal .modal-body { grid-template-columns:1fr !important; }
+  .compare-grid { grid-template-columns:1fr 1fr 1fr; }
+  .card-header { flex-wrap:wrap;gap:6px; }
+  .topnav-brand { gap:8px; }
+  /* Hide sidebar stats on mobile sidebar bottom */
+  .stat-card { padding:14px 12px; }
+  .stat-value { font-size:20px; }
+  table { font-size:12px; }
+  thead th { font-size:10px;padding:8px; }
+  tbody td { padding:8px; }
+  /* Mobile action buttons compact */
+  .btn-xs { padding:4px 6px;font-size:10px; }
+  .btn-sm { padding:5px 10px;font-size:11px; }
+}
+@media(max-width:400px) {
+  .stats-grid { grid-template-columns:1fr 1fr; }
+  .form-row.cols-4 { grid-template-columns:1fr 1fr; }
+  .bottom-nav-inner { grid-template-columns:repeat(5,1fr); }
+  .bot-nav-btn span { font-size:8px; }
+  .modal-box { margin:0; border-radius:14px 14px 0 0; position:fixed;bottom:0;left:0;right:0;max-height:95vh; }
+  .modal-overlay { align-items:flex-end;padding:0; }
+}
+/* ===== THEME TOGGLE IN SETTINGS ===== */
+.settings-themes-section { margin-bottom:18px; }
+
+/* ===== SIGNATURE MANAGER ===== */
+.sig-canvas-wrap {
+  border:2px dashed var(--border);border-radius:10px;background:var(--bg2);
+  position:relative;overflow:hidden;cursor:crosshair;touch-action:none;
+}
+.sig-canvas-wrap canvas { display:block;width:100%;height:100%; }
+.sig-canvas-placeholder {
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:6px;color:var(--text-3);pointer-events:none;
+  font-size:13px;font-weight:500;
+}
+.sig-canvas-placeholder i { font-size:28px;opacity:.4; }
+.sig-actions { display:flex;gap:8px;margin-top:8px;flex-wrap:wrap; }
+.sig-preview-box {
+  border:1px solid var(--border);border-radius:8px;padding:12px;
+  background:var(--bg3);text-align:center;min-height:80px;
+  display:flex;align-items:center;justify-content:center;
+}
+.sig-preview-box img { max-height:70px;max-width:100%;object-fit:contain; }
+.sig-list { display:grid;gap:10px;margin-top:12px; }
+.sig-item {
+  background:var(--bg2);border:1.5px solid var(--border);border-radius:10px;
+  padding:12px;display:flex;align-items:center;gap:12px;
+  transition:border-color .15s;
+}
+.sig-item:hover { border-color:var(--primary); }
+.sig-item.active-sig { border-color:var(--primary);background:var(--primary-light); }
+.sig-item-img { width:120px;height:50px;object-fit:contain;border-radius:6px;background:#fff;border:1px solid var(--border);padding:4px;flex-shrink:0; }
+.sig-item-info { flex:1;min-width:0; }
+.sig-item-name { font-weight:700;font-size:13px;color:var(--text-1);margin-bottom:2px; }
+.sig-item-meta { font-size:11px;color:var(--text-3); }
+.sig-item-actions { display:flex;gap:6px;flex-shrink:0; }
+/* Signature on bill print */
+.bill-sig-section {
+  display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:18px;padding-top:14px;border-top:1px solid #e2e8f0;
+}
+.bill-sig-box { text-align:center; }
+.bill-sig-line { border-bottom:1.5px solid #334155;margin-bottom:5px;min-height:50px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px; }
+.bill-sig-line img { max-height:46px;max-width:140px;object-fit:contain; }
+.bill-sig-label { font-size:10px;color:#64748b;font-weight:700;letter-spacing:.5px;text-transform:uppercase; }
+
 </style>
 </head>
 <body>
@@ -204,6 +379,7 @@ tbody tr:last-child td{border-bottom:none;}
       <div class="topnav-sub">Estimate & Invoice Management</div>
     </div>
   </a>
+  <button class="mob-menu-btn" id="mobMenuBtn" onclick="toggleMobileSidebar()"><i class="fas fa-bars"></i></button>
   <div class="topnav-actions">
     <button class="topnav-btn" onclick="exportData()"><i class="fas fa-download"></i> Backup</button>
     <button class="topnav-btn" onclick="importData()"><i class="fas fa-upload"></i> Restore</button>
@@ -229,6 +405,7 @@ tbody tr:last-child td{border-bottom:none;}
   <div class="sidebar-section">
     <div class="sidebar-label">Admin</div>
     <button class="nav-link" id="nav-services" onclick="navigate('services')"><i class="fas fa-tools"></i> Services / Materials</button>
+    <button class="nav-link" id="nav-signatures" onclick="openModal('sigModal');initSigCanvas();renderSigList()"><i class="fas fa-signature"></i> Signatures</button>
     <button class="nav-link" id="nav-settings" onclick="navigate('settings')"><i class="fas fa-cog"></i> Settings</button>
   </div>
   <div class="sidebar-stats">
@@ -242,6 +419,87 @@ tbody tr:last-child td{border-bottom:none;}
     <button class="btn btn-outline w-full btn-sm" onclick="toggleDark()"><i class="fas fa-moon"></i> Dark Mode</button>
   </div>
 </aside>
+
+<!-- SIGNATURE MANAGER MODAL -->
+<div class="modal-overlay" id="sigModal">
+  <div class="modal-box modal-md">
+    <div class="modal-header">
+      <h5><i class="fas fa-signature"></i> Signature Manager</h5>
+      <button class="modal-close" onclick="closeModal('sigModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <!-- Draw Signature -->
+      <div class="card" style="margin-bottom:14px;">
+        <div class="card-header"><h6><i class="fas fa-pen-nib"></i> Draw / Upload Signature</h6></div>
+        <div class="card-body">
+          <div class="form-group" style="margin-bottom:10px;">
+            <label class="form-label">Signature Label</label>
+            <input type="text" class="form-control" id="sigLabel" placeholder="e.g. Owner Signature, Authorized By…">
+          </div>
+          <!-- Canvas -->
+          <div class="sig-canvas-wrap" id="sigCanvasWrap" style="height:160px;">
+            <canvas id="sigCanvas"></canvas>
+            <div class="sig-canvas-placeholder" id="sigPlaceholder">
+              <i class="fas fa-signature"></i>
+              <span>Draw your signature here</span>
+            </div>
+          </div>
+          <div class="sig-actions">
+            <button class="btn btn-danger btn-sm" onclick="clearSigCanvas()"><i class="fas fa-eraser"></i> Clear</button>
+            <button class="btn btn-secondary btn-sm" onclick="document.getElementById('sigUploadInput').click()"><i class="fas fa-upload"></i> Upload Image</button>
+            <input type="file" id="sigUploadInput" accept="image/*" style="display:none" onchange="uploadSigImage(event)">
+            <button class="btn btn-primary btn-sm" onclick="saveSig()" style="margin-left:auto;"><i class="fas fa-save"></i> Save Signature</button>
+          </div>
+        </div>
+      </div>
+      <!-- Saved Signatures -->
+      <div class="card">
+        <div class="card-header">
+          <h6><i class="fas fa-list"></i> Saved Signatures</h6>
+          <span id="sigCountBadge" class="badge badge-blue">0</span>
+        </div>
+        <div class="card-body" style="padding:10px;">
+          <div class="form-text" style="margin-bottom:10px;">✅ Active signature appears on bills &amp; invoices. Click a signature to set it as active.</div>
+          <div id="sigList" class="sig-list">
+            <div style="text-align:center;padding:20px;color:var(--text-3);">No signatures saved yet</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('sigModal')">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Mobile Sidebar Overlay -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleMobileSidebar()"></div>
+
+<!-- Android-style Bottom Navigation -->
+<nav class="bottom-nav no-print">
+  <div class="bottom-nav-inner">
+    <button class="bot-nav-btn active" id="bnav-dashboard" onclick="navigate('dashboard');setBottomNav('dashboard')">
+      <i class="fas fa-chart-pie"></i><span>Home</span>
+    </button>
+    <button class="bot-nav-btn" id="bnav-bills" onclick="navigate('bills');setBottomNav('bills')">
+      <i class="fas fa-list"></i><span>Bills</span>
+    </button>
+    <button class="bot-nav-btn" id="bnav-estimates" onclick="navigate('estimates');setBottomNav('estimates')">
+      <i class="fas fa-file-alt"></i><span>Quotes</span>
+    </button>
+    <button class="bot-nav-btn" id="bnav-customers" onclick="navigate('customers');setBottomNav('customers')">
+      <i class="fas fa-users"></i><span>Clients</span>
+    </button>
+    <button class="bot-nav-btn" id="bnav-settings" onclick="navigate('settings');setBottomNav('settings')">
+      <i class="fas fa-cog"></i><span>More</span>
+    </button>
+  </div>
+</nav>
+
+<!-- FAB for new bill (mobile) -->
+<button class="fab no-print" onclick="openNewBill('final')" title="New Invoice">
+  <i class="fas fa-plus"></i>
+</button>
 
 <main class="main" id="mainContent"></main>
 
@@ -275,7 +533,7 @@ tbody tr:last-child td{border-bottom:none;}
           <label class="form-label">Invoice / Estimate No.</label>
           <div class="input-group">
             <span class="input-group-text" id="invoicePrefix">ELC</span>
-            <input type="text" class="form-control" id="invoiceNumber" readonly>
+            <input type="text" class="form-control" id="invoiceNumber" placeholder="Auto-generated">
           </div>
         </div>
         <div class="form-group"><label class="form-label">Date *</label><input type="date" class="form-control" id="billDate" required></div>
@@ -447,6 +705,10 @@ let isDark=localStorage.getItem('elcDark')==='true';
 let currentBill=null,currentSection='dashboard';
 
 document.addEventListener('DOMContentLoaded',()=>{
+  const savedTheme=localStorage.getItem('elcTheme')||'amber';
+  document.documentElement.setAttribute('data-theme',savedTheme);
+  // update active dot if settings page loaded
+
   if(isDark)document.body.classList.add('dark');
   navigate('dashboard');updateSidebarStats();
 });
@@ -983,6 +1245,17 @@ function previewBill(){
   updateQRCode();openModal('previewModal');
 }
 
+function buildSigHTML(){
+  const sigs=getSignatures();
+  const active=sigs.find(s=>s.active);
+  const sigImg=active?'<img src="'+active.data+'" alt="'+esc(active.label)+'">':"";
+  const sigLabel=active?esc(active.label):'Authorised Signatory';
+  return '<div class="bill-sig-section">'
+    +'<div class="bill-sig-box"><div class="bill-sig-line">'+sigImg+'</div><div class="bill-sig-label">'+sigLabel+'</div></div>'
+    +'<div class="bill-sig-box"><div class="bill-sig-line"></div><div class="bill-sig-label">Customer Signature</div></div>'
+    +'</div>';
+}
+
 function renderBillHTML(bill){
   const isEst=bill.billType==='estimate';
   const svcHTML=bill.services.map((s,i)=>`<tr><td>${i+1}</td><td>${s.customName||s.name}</td>
@@ -990,6 +1263,7 @@ function renderBillHTML(bill){
     <td class="text-right">₹${(s.price||0).toFixed(2)}</td>
     <td class="text-right">₹${(s.amount||0).toFixed(2)}</td></tr>`).join('');
   const estNote=isEst?`<div class="bill-estimate-note"><i class="fas fa-info-circle"></i> ESTIMATE — This is a price quote only. Actual charges may vary.${bill.validUntil?' Valid until: <strong>'+bill.validUntil+'</strong>':''}</div>`:'';
+  const sigHTML=buildSigHTML();
   document.getElementById('billToPrint').innerHTML=`
     <div class="bill-preview-wrap" id="billContent">
       <div class="bill-top">
@@ -1033,6 +1307,7 @@ function renderBillHTML(bill){
       </table>
       <div class="bill-footer">
         <div class="bill-terms">${isEst?esc(settings.estimateTerms||''):esc(settings.terms||'')}</div>
+        ${sigHTML}
         <div class="bill-footer-note">${esc(settings.footerNote)}</div>
       </div>
     </div>`;
@@ -1264,6 +1539,162 @@ function updateSidebarStats(){
 
 function fmt(n){return(n||0).toLocaleString('en-IN');}
 function esc(s){return(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+/* ===== SIGNATURE MANAGER JS ===== */
+let sigDrawing=false,sigHasContent=false,sigUploadedData=null;
+
+function getSignatures(){return JSON.parse(localStorage.getItem('elcSignatures')||'[]');}
+function saveSignatures(sigs){localStorage.setItem('elcSignatures',JSON.stringify(sigs));}
+
+function initSigCanvas(){
+  const canvas=document.getElementById('sigCanvas');if(!canvas)return;
+  const wrap=document.getElementById('sigCanvasWrap');
+  canvas.width=wrap.offsetWidth||500;
+  canvas.height=160;
+  const ctx=canvas.getContext('2d');
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.strokeStyle='#1e293b';ctx.lineWidth=2.2;ctx.lineCap='round';ctx.lineJoin='round';
+  sigHasContent=false;sigUploadedData=null;
+  canvas.onmousedown=sigStart;canvas.onmousemove=sigMove;canvas.onmouseup=sigEnd;canvas.onmouseleave=sigEnd;
+  canvas.ontouchstart=e=>{e.preventDefault();sigStart(e.touches[0]);};
+  canvas.ontouchmove=e=>{e.preventDefault();sigMove(e.touches[0]);};
+  canvas.ontouchend=sigEnd;
+}
+
+function getSigPos(canvas,e){
+  const r=canvas.getBoundingClientRect();
+  const scaleX=canvas.width/r.width,scaleY=canvas.height/r.height;
+  return{x:(e.clientX-r.left)*scaleX,y:(e.clientY-r.top)*scaleY};
+}
+
+function sigStart(e){
+  sigDrawing=true;
+  const canvas=document.getElementById('sigCanvas');
+  const ctx=canvas.getContext('2d');
+  const pos=getSigPos(canvas,e);
+  ctx.beginPath();ctx.moveTo(pos.x,pos.y);
+  document.getElementById('sigPlaceholder').style.display='none';
+  sigHasContent=true;
+}
+function sigMove(e){
+  if(!sigDrawing)return;
+  const canvas=document.getElementById('sigCanvas');
+  const ctx=canvas.getContext('2d');
+  const pos=getSigPos(canvas,e);
+  ctx.lineTo(pos.x,pos.y);ctx.stroke();
+}
+function sigEnd(){sigDrawing=false;}
+
+function clearSigCanvas(){
+  const canvas=document.getElementById('sigCanvas');if(!canvas)return;
+  const ctx=canvas.getContext('2d');
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
+  document.getElementById('sigPlaceholder').style.display='flex';
+  sigHasContent=false;sigUploadedData=null;
+}
+
+function uploadSigImage(e){
+  const file=e.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    sigUploadedData=ev.target.result;
+    const canvas=document.getElementById('sigCanvas');
+    const ctx=canvas.getContext('2d');
+    const img=new Image();
+    img.onload=()=>{
+      ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
+      const scale=Math.min(canvas.width/img.width,canvas.height/img.height);
+      const w=img.width*scale,h=img.height*scale;
+      ctx.drawImage(img,(canvas.width-w)/2,(canvas.height-h)/2,w,h);
+      document.getElementById('sigPlaceholder').style.display='none';
+      sigHasContent=true;
+    };
+    img.src=sigUploadedData;
+  };
+  reader.readAsDataURL(file);e.target.value='';
+}
+
+function saveSig(){
+  const label=document.getElementById('sigLabel').value.trim()||'Signature';
+  if(!sigHasContent&&!sigUploadedData){alert('Please draw or upload a signature first');return;}
+  const canvas=document.getElementById('sigCanvas');
+  const data=canvas.toDataURL('image/png');
+  const sigs=getSignatures();
+  const newSig={id:Date.now().toString(),label,data,active:sigs.length===0,createdAt:new Date().toLocaleDateString('en-IN')};
+  sigs.push(newSig);
+  saveSignatures(sigs);
+  clearSigCanvas();
+  document.getElementById('sigLabel').value='';
+  renderSigList();
+  alert('Signature saved!'+(newSig.active?' Set as active (appears on bills).':''));
+}
+
+function setActiveSig(id){
+  const sigs=getSignatures();
+  sigs.forEach(s=>s.active=s.id===id);
+  saveSignatures(sigs);renderSigList();
+}
+
+function deleteSig(id){
+  if(!confirm('Delete this signature?'))return;
+  let sigs=getSignatures().filter(s=>s.id!==id);
+  if(sigs.length>0&&!sigs.find(s=>s.active))sigs[0].active=true;
+  saveSignatures(sigs);renderSigList();
+}
+
+function renderSigList(){
+  const sigs=getSignatures();
+  const badge=document.getElementById('sigCountBadge');
+  if(badge)badge.textContent=sigs.length;
+  const list=document.getElementById('sigList');if(!list)return;
+  if(!sigs.length){list.innerHTML='<div style="text-align:center;padding:20px;color:var(--text-3);">No signatures saved yet — draw one above!</div>';return;}
+  list.innerHTML=sigs.map(s=>`
+    <div class="sig-item${s.active?' active-sig':''}" id="sigitem_${s.id}">
+      <img class="sig-item-img" src="${s.data}" alt="${esc(s.label)}">
+      <div class="sig-item-info">
+        <div class="sig-item-name">${esc(s.label)}</div>
+        <div class="sig-item-meta">${s.createdAt}${s.active?' · <span style="color:var(--success);font-weight:700;">✓ Active (on bills)</span>':''}</div>
+      </div>
+      <div class="sig-item-actions">
+        ${!s.active?`<button class="btn btn-success btn-xs" onclick="setActiveSig('${s.id}')"><i class="fas fa-check"></i> Set Active</button>`:'<span class="badge badge-success" style="align-self:center;">Active</span>'}
+        <button class="btn btn-danger btn-xs" onclick="deleteSig('${s.id}')"><i class="fas fa-trash"></i></button>
+      </div>
+    </div>`).join('');
+}
+
+
+function applyTheme(name){
+  document.documentElement.setAttribute('data-theme',name);
+  localStorage.setItem('elcTheme',name);
+  document.querySelectorAll('.theme-dot').forEach(d=>{
+    d.classList.toggle('active',d.dataset.theme===name);
+  });
+}
+
+function toggleMobileSidebar(){
+  const sb=document.getElementById('sidebar');
+  const ov=document.getElementById('sidebarOverlay');
+  const open=sb.classList.toggle('mobile-open');
+  ov.classList.toggle('open',open);
+}
+
+function setBottomNav(section){
+  document.querySelectorAll('.bot-nav-btn').forEach(b=>b.classList.remove('active'));
+  const el=document.getElementById('bnav-'+section);
+  if(el)el.classList.add('active');
+  // Also close sidebar on mobile
+  const sb=document.getElementById('sidebar');
+  const ov=document.getElementById('sidebarOverlay');
+  if(sb.classList.contains('mobile-open')){sb.classList.remove('mobile-open');ov.classList.remove('open');}
+}
+
+// Patch navigate to also update bottom nav
+const _origNav=navigate;
+navigate=function(section){
+  _origNav(section);
+  setBottomNav(section);
+};
+
 </script>
 </body>
 </html>
